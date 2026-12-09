@@ -1,0 +1,118 @@
+/* Sagar Nayal — base tokens, reset and global utilities */
+
+/* ---- Theme tokens ---- */
+:root {
+  --bg: #0a1017;
+  --bg-alt: #0d151e;
+  --surface: #111d28;
+  --surface-2: #162431;
+  --surface-glass: rgba(17, 29, 40, 0.72);
+  --text: #e8f0f5;
+  --text-soft: #a9bcc9;
+  --muted: #6f8493;
+  --line: rgba(139, 173, 190, 0.14);
+  --line-strong: rgba(139, 173, 190, 0.26);
+  --accent: #3ddad7;
+  --accent-2: #7c8cff;
+  --accent-soft: rgba(61, 218, 215, 0.12);
+  /* Bright fills for elements that carry dark text. These stay the same in
+     both themes so light mode never ends up with dark text on a dark fill. */
+  --accent-fill-a: #3ddad7;
+  --accent-fill-b: #7c8cff;
+  --on-accent: #04121a;
+  --danger: #ff7a8a;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --container: 1160px;
+  --header-h: 76px;
+  --quote-h: 36px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+:root[data-theme="light"] {
+  --bg: #f2f6f8;
+  --bg-alt: #e8eff3;
+  --surface: #ffffff;
+  --surface-2: #f5f9fb;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --text: #162634;
+  --text-soft: #475d6d;
+  --muted: #758b99;
+  --line: rgba(30, 60, 80, 0.12);
+  --line-strong: rgba(30, 60, 80, 0.22);
+  --accent: #08736f;
+  --accent-2: #4f5dd4;
+  --accent-soft: rgba(8, 115, 111, 0.1);
+  --danger: #d94b60;
+  --shadow: 0 18px 50px rgba(27, 42, 65, 0.1);
+  --shadow-soft: 0 10px 30px rgba(27, 42, 65, 0.07);
+}
+
+/* ---- Reset / base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+  transition: background .4s ease, color .4s ease;
+}
+body.terminal-open { overflow: hidden; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: var(--accent); text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+button, input { font: inherit; }
+button { color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: var(--accent-fill-a); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.section { padding: 6rem 0; position: relative; }
+.section-alt { background: var(--bg-alt); }
+.accent { color: var(--accent); }
+.gradient-text {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.skip-link {
+  position: absolute; left: -999px; top: 10px; z-index: 1000;
+  background: var(--accent-fill-a); color: var(--on-accent); padding: 10px 14px; border-radius: 8px; font-weight: 600;
+}
+.skip-link:focus { left: 14px; }
+
+/* ---- Global FX ---- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 200;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px var(--accent);
+}
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+  transform: translate(-50%, -50%); border-radius: 50%;
+}
+.cursor-dot { width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.cursor-ring {
+  width: 34px; height: 34px; border: 1px solid var(--accent); opacity: .55;
+  transition: width .2s var(--ease), height .2s var(--ease), opacity .2s ease;
+}
+.cursor-ring.hovering { width: 54px; height: 54px; opacity: .9; background: var(--accent-soft); }
+.toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 20px);
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--text);
+  padding: 0.75rem 1.2rem; border-radius: 999px; box-shadow: var(--shadow);
+  font-size: .9rem; font-weight: 600; z-index: 500; opacity: 0; pointer-events: none;
+  transition: opacity .3s ease, transform .3s var(--ease);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Reveal animation ---- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: translateY(0); }

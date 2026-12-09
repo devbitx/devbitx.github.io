@@ -1,0 +1,5 @@
+# https://devbitx.github.io — GitHub Pages (repo: devbitx.github.io, branch main, root)
+User-agent: *
+Allow: /
+
+Sitemap: https://devbitx.github.io/sitemap.xml
