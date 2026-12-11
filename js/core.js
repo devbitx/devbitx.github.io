@@ -11,15 +11,28 @@
   --------------------------------------------------------- */
   const root = document.documentElement;
   const themeToggle = $('#theme-toggle');
+  const themeMeta = $('meta[name="theme-color"]');
+  const CHROME_COLOR = { light: '#f7f3fd', dark: '#0e0817' };
+
+  /* Default is light: the HTML ships with data-theme="light". A saved
+     preference, if any, wins so the choice sticks across pages/visits. */
   try {
     const saved = localStorage.getItem('sagar-theme');
     if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
   } catch (e) { /* storage unavailable */ }
 
+  function syncThemeMeta() {
+    if (!themeMeta) return;
+    const theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    themeMeta.setAttribute('content', CHROME_COLOR[theme]);
+  }
+  syncThemeMeta();
+
   function toggleTheme() {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('sagar-theme', next); } catch (e) { /* ignore */ }
+    syncThemeMeta();
     showToast(next === 'light' ? 'Light mode on ☀' : 'Dark mode on ☾');
     return next;
   }

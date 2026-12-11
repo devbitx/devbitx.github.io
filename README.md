@@ -13,7 +13,7 @@ A playful, interactive, static portfolio for Sagar Nayal. No build step, no depe
 - **Gallery** — a horizontal Polaroid reel you can drag, scroll sideways, or nudge with the left/right arrows and keyboard. It stops cleanly at the first and last frame (arrows disable at the ends, with a position counter) and keeps a lightbox (arrow keys / Esc). Placeholder SVGs live in `assets/images/`; replace them with your own photos by updating the `data-src` / `src` attributes on `.gallery-item` elements in `index.html`.
 - **Playground** — a mini terminal: try `help`, `skills`, `experience`, `contact`, `theme`, `hire`
 - **Contact** — real `mailto:`, LinkedIn and Google Maps hyperlinks, with separate copy buttons. General email is `sagar.nayal@zohomail.in`; technical textiles / narrow fabric inquiries go to `sales13@texassociates.com`. The About, Journey and terminal copy refer to **Textrades Associates && Texmax Ventures** (same owners).
-- **Theme** — sun/moon toggle in the nav (saved locally)
+- **Theme** — light mode by default, sun/moon toggle in the nav (choice saved in `localStorage` under `sagar-theme` and shared by `index.html`/`links.html`)
 - **Links page** — `links.html`, a linktree-style page for all social/contact links
 - **Header quote** — a small Sanskrit strip ("कृष्णः सदा सहायते") tucked above the main menu; edit it in `index.html` under `.quote-bar`
 - **Loading screen** — a short branded preloader with the same Sanskrit line and a progress bar; shared by both pages (`css/preloader.css`, `js/preloader.js`)
