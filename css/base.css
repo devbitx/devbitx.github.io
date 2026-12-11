@@ -2,27 +2,27 @@
 
 /* ---- Theme tokens ---- */
 :root {
-  --bg: #0a1017;
-  --bg-alt: #0d151e;
-  --surface: #111d28;
-  --surface-2: #162431;
-  --surface-glass: rgba(17, 29, 40, 0.72);
-  --text: #e8f0f5;
-  --text-soft: #a9bcc9;
-  --muted: #6f8493;
-  --line: rgba(139, 173, 190, 0.14);
-  --line-strong: rgba(139, 173, 190, 0.26);
-  --accent: #3ddad7;
-  --accent-2: #7c8cff;
-  --accent-soft: rgba(61, 218, 215, 0.12);
+  --bg: #0e0817;
+  --bg-alt: #140c20;
+  --surface: #1b1129;
+  --surface-2: #241734;
+  --surface-glass: rgba(27, 17, 41, 0.72);
+  --text: #f2ebfa;
+  --text-soft: #bdaed6;
+  --muted: #8d7aa8;
+  --line: rgba(178, 148, 224, 0.16);
+  --line-strong: rgba(178, 148, 224, 0.30);
+  --accent: #b98cff;
+  --accent-2: #ff7ad9;
+  --accent-soft: rgba(185, 140, 255, 0.14);
   /* Bright fills for elements that carry dark text. These stay the same in
      both themes so light mode never ends up with dark text on a dark fill. */
-  --accent-fill-a: #3ddad7;
-  --accent-fill-b: #7c8cff;
-  --on-accent: #04121a;
-  --danger: #ff7a8a;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --accent-fill-a: #b98cff;
+  --accent-fill-b: #e08cff;
+  --on-accent: #170a24;
+  --danger: #ff7aa0;
+  --shadow: 0 18px 50px rgba(6, 2, 12, 0.5);
+  --shadow-soft: 0 10px 30px rgba(6, 2, 12, 0.35);
   --radius: 20px;
   --radius-sm: 12px;
   --container: 1160px;
@@ -32,22 +32,22 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f2f6f8;
-  --bg-alt: #e8eff3;
+  --bg: #f7f3fd;
+  --bg-alt: #ece4f9;
   --surface: #ffffff;
-  --surface-2: #f5f9fb;
+  --surface-2: #f7f2fe;
   --surface-glass: rgba(255, 255, 255, 0.78);
-  --text: #162634;
-  --text-soft: #475d6d;
-  --muted: #758b99;
-  --line: rgba(30, 60, 80, 0.12);
-  --line-strong: rgba(30, 60, 80, 0.22);
-  --accent: #08736f;
-  --accent-2: #4f5dd4;
-  --accent-soft: rgba(8, 115, 111, 0.1);
-  --danger: #d94b60;
-  --shadow: 0 18px 50px rgba(27, 42, 65, 0.1);
-  --shadow-soft: 0 10px 30px rgba(27, 42, 65, 0.07);
+  --text: #1d1230;
+  --text-soft: #4d3a68;
+  --muted: #725d8d;
+  --line: rgba(74, 38, 120, 0.13);
+  --line-strong: rgba(74, 38, 120, 0.24);
+  --accent: #6b2ecb;
+  --accent-2: #b32a8f;
+  --accent-soft: rgba(107, 46, 203, 0.10);
+  --danger: #c9305f;
+  --shadow: 0 18px 50px rgba(40, 18, 70, 0.10);
+  --shadow-soft: 0 10px 30px rgba(40, 18, 70, 0.07);
 }
 
 /* ---- Reset / base ---- */

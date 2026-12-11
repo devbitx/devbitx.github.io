@@ -99,7 +99,7 @@
           const d = Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y);
           if (d < 175) {
             const opacity = (1 - d / 175) * 0.4;
-            ctx.strokeStyle = `rgba(61, 218, 215, ${opacity})`;
+            ctx.strokeStyle = `rgba(185, 140, 255, ${opacity})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(points[i].x, points[i].y);
