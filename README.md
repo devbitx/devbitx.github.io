@@ -54,7 +54,7 @@ Then open `http://localhost:8000`.
 - **Content**: edit `index.html` — the hero copy, the three stat figures and the three fact cards are all plain markup.
 - **Styles**: colours live as CSS variables at the top of `css/base.css` (dark and light blocks). Page layout and breakpoints are in `css/landing.css`.
 - **Behaviour**: `js/app.js` handles the theme toggle, copy buttons and footer year — about 80 lines, no dependencies.
-- **Social links**: edit the cards in `links.html`. For each placeholder, replace `href="#"` with the real URL and remove the `is-placeholder` class (and the `edit-badge` if you like).
+- **Social links**: edit the cards in `links.html`. Create a new `.link-card` anchor for any profile you want to add, and mirror it in the `sameAs` array of the JSON-LD block.
 - **CV**: replace `assets/docs/Sagar_Nayal_CV.pdf` (keep the same name, or update the links in `index.html`).
 
 ## SEO
