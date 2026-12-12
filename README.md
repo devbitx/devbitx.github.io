@@ -23,6 +23,7 @@ Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 
 ```text
 .
+├── 404.html                 # GitHub Pages custom 404 (served at https://devbitx.github.io/anything-missing)
 ├── index.html              # Landing page (hero, work, experience, contact)
 ├── links.html              # Linktree-style social links page
 ├── css/

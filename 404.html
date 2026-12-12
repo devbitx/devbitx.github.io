@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page not found | Sagar Nayal</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+
+  <style>
+    /* 404-specific layout, using the base.css tokens */
+    .nf { min-height: 100svh; display: grid; place-items: center; padding-block: 2rem; }
+    .nf-card {
+      max-width: 34rem; width: min(100% - 2.5rem, 34rem);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .nf-code {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(4rem, 14vw, 6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: var(--accent);
+    }
+    .nf h1 { margin: .6rem 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; letter-spacing: -.02em; }
+    .nf p { margin: .8rem 0 0; color: var(--text-soft); font-size: .92rem; }
+    .nf .site { margin-top: 1.2rem; font-size: .78rem; color: var(--muted); }
+    .nf .site a { color: var(--text-soft); }
+    .nf .site a:hover { color: var(--accent); }
+    .nf-actions { display: flex; flex-wrap: wrap; gap: .65rem; justify-content: center; margin-top: 1.4rem; }
+    .nf .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .72rem 1.2rem; border-radius: 999px;
+      font-size: .9rem; font-weight: 600;
+      transition: transform .2s var(--ease), box-shadow .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .nf .btn-primary { color: var(--on-accent); background: linear-gradient(110deg, var(--accent-fill-a), var(--accent-fill-b)); box-shadow: 0 8px 22px var(--accent-soft); }
+    .nf .btn-ghost { color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); }
+    .nf .btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="loading">
+  <div class="nf">
+    <div class="nf-card">
+      <p class="nf-code">404</p>
+      <h1>Page not found</h1>
+      <p>Nothing here — the page you're looking for doesn't exist. The portfolio lives at the address below.</p>
+      <div class="nf-actions">
+        <a class="btn btn-primary" href="index.html">Back to the portfolio</a>
+        <a class="btn btn-ghost" href="links.html">Links</a>
+        <a class="btn btn-ghost" href="mailto:sagar.nayal@zohomail.in">Email me</a>
+        <button class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme">Toggle theme</button>
+      </div>
+      <p class="site">Live at <a href="https://devbitx.github.io/">https://devbitx.github.io/</a></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          btn.textContent = next === 'light' ? 'Light mode on' : 'Dark mode on';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
