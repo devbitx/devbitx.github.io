@@ -19,6 +19,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
+  <!-- Flags JS support before first paint so scroll-reveal never flashes -->
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sagar Nayal — Portfolio">
@@ -122,6 +125,8 @@
         <span class="brand-name">sagar<span class="accent">.</span></span>
       </a>
       <div class="nav-actions">
+        <a class="nav-link nav-anchor" href="#work">Work</a>
+        <a class="nav-link nav-anchor" href="#experience">Experience</a>
         <a class="nav-link" href="assets/docs/Sagar_Nayal_CV.pdf" download>CV <span aria-hidden="true">↓</span></a>
         <a class="nav-link" href="links.html">Links <span aria-hidden="true">↗</span></a>
         <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
@@ -133,82 +138,340 @@
   </header>
 
   <main id="main">
-    <div class="container hero-grid">
-      <!-- Intro -->
-      <section class="hero-copy" aria-label="Introduction">
-        <p class="status"><span class="status-dot" aria-hidden="true"></span> Available for new opportunities</p>
-        <h1 class="hero-title">Sagar <span class="gradient-text">Nayal</span><span class="period">.</span></h1>
-        <p class="role-line">R&amp;D Operations · Global Sourcing · Technical Textiles · AR/VR</p>
-        <p class="hero-desc">
-          I turn trade data into sourcing decisions and ideas into products — connecting
-          suppliers, buyers and technology across technical textiles and R&amp;D.
-        </p>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="status-dot" aria-hidden="true"></span> Available for new opportunities</p>
+          <h1 class="hero-title" id="hero-title">Sagar <span class="gradient-text">Nayal</span><span class="period">.</span></h1>
+          <p class="role-line">R&amp;D Operations · Global Sourcing · Technical Textiles · AR/VR</p>
+          <p class="hero-desc">
+            I turn trade data into sourcing decisions and ideas into products — connecting
+            suppliers, buyers and technology across technical textiles and R&amp;D.
+          </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:sagar.nayal@zohomail.in?subject=Hello%20Sagar">Email me <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="assets/docs/Sagar_Nayal_CV.pdf" download>Get the CV <span aria-hidden="true">↓</span></a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:sagar.nayal@zohomail.in?subject=Hello%20Sagar">Email me <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="assets/docs/Sagar_Nayal_CV.pdf" download>Get the CV <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <dl class="stats">
+            <div>
+              <dt>Experience</dt>
+              <dd><span class="stat-value">5</span><span class="stat-plus">+</span> <span class="stat-unit">years</span></dd>
+            </div>
+            <div>
+              <dt>Ventures</dt>
+              <dd><span class="stat-value">2</span> <span class="stat-unit">companies</span></dd>
+            </div>
+            <div>
+              <dt>Industries</dt>
+              <dd><span class="stat-value">3</span> <span class="stat-unit">sectors</span></dd>
+            </div>
+          </dl>
         </div>
 
-        <dl class="stats">
-          <div>
-            <dt>Experience</dt>
-            <dd><span class="stat-value">5</span><span class="stat-plus">+</span> <span class="stat-unit">years</span></dd>
-          </div>
-          <div>
-            <dt>Ventures</dt>
-            <dd><span class="stat-value">2</span> <span class="stat-unit">companies</span></dd>
-          </div>
-          <div>
-            <dt>Industries</dt>
-            <dd><span class="stat-value">3</span> <span class="stat-unit">sectors</span></dd>
-          </div>
-        </dl>
-      </section>
+        <!-- Quick facts -->
+        <aside class="facts" aria-label="Quick facts">
+          <article class="fact-card">
+            <p class="fact-label">Now</p>
+            <p class="fact-title">R&amp;D Operations &amp; Sales Executive</p>
+            <p class="fact-sub">Textrades Associates &amp;&amp; Texmax Ventures</p>
+          </article>
 
-      <!-- Quick facts -->
-      <aside class="facts" aria-label="Quick facts">
-        <article class="fact-card">
-          <p class="fact-label">Now</p>
-          <h2 class="fact-title">R&amp;D Operations &amp; Sales Executive</h2>
-          <p class="fact-sub">Textrades Associates &amp;&amp; Texmax Ventures</p>
-        </article>
+          <article class="fact-card">
+            <p class="fact-label">Focus</p>
+            <ul class="chips">
+              <li>Global sourcing</li>
+              <li>Trade data</li>
+              <li>Narrow fabrics</li>
+              <li>Product R&amp;D</li>
+              <li>AR/VR &amp; 3D</li>
+              <li>Generative AI</li>
+            </ul>
+          </article>
 
-        <article class="fact-card">
-          <p class="fact-label">Focus</p>
-          <ul class="chips">
-            <li>Global sourcing</li>
-            <li>Trade data</li>
-            <li>Narrow fabrics</li>
-            <li>Product R&amp;D</li>
-            <li>AR/VR &amp; 3D</li>
-            <li>Generative AI</li>
-          </ul>
-        </article>
+          <article class="fact-card">
+            <p class="fact-label">Contact</p>
+            <div class="contact-row">
+              <a href="mailto:sagar.nayal@zohomail.in">sagar.nayal@zohomail.in</a>
+              <button class="copy-btn" data-copy="sagar.nayal@zohomail.in" aria-label="Copy general email">copy</button>
+            </div>
+            <div class="contact-row">
+              <a href="mailto:sales13@texassociates.com">sales13@texassociates.com</a>
+              <button class="copy-btn" data-copy="sales13@texassociates.com" aria-label="Copy technical textiles email">copy</button>
+            </div>
+            <div class="contact-row">
+              <a href="https://www.linkedin.com/in/sagarnayal/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <span class="contact-meta">Dwarka Mor, India</span>
+            </div>
+            <p class="fact-note">Sales13 is the R&amp;D desk for technical textiles and narrow fabric enquiries.</p>
+          </article>
+        </aside>
+      </div>
+    </section>
 
-        <article class="fact-card">
-          <p class="fact-label">Contact</p>
-          <div class="contact-row">
-            <a href="mailto:sagar.nayal@zohomail.in">sagar.nayal@zohomail.in</a>
-            <button class="copy-btn" data-copy="sagar.nayal@zohomail.in" aria-label="Copy general email">copy</button>
+    <!-- Selected work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">01 — Selected work</p>
+          <h2 class="section-title" id="work-title">Sourcing pipelines, VR scenes and classrooms</h2>
+          <p class="section-lead">
+            Six things that show how I work: trade data turned into buying decisions,
+            prototype hardware into working demos, and students into competition teams.
+          </p>
+        </header>
+
+        <div class="work-grid">
+          <article class="work-card reveal">
+            <div class="work-top">
+              <span class="work-tag">Sourcing</span>
+              <span class="work-year">2023 — now</span>
+            </div>
+            <h3>Trade data to supplier shortlist</h3>
+            <p>
+              Import-export data analysis that flags where demand is growing, then sourcing of
+              technical textile raw material and narrow fabrics with manufacturers in China and Taiwan.
+            </p>
+            <ul class="work-tools">
+              <li>Import-export data</li>
+              <li>Supplier negotiation</li>
+              <li>Alibaba · IndiaMart · Global Sources</li>
+            </ul>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-top">
+              <span class="work-tag">AR / VR</span>
+              <span class="work-year">Highlights</span>
+            </div>
+            <h3>Immersive VR dinosaur experience</h3>
+            <p>
+              A room-scale experience built for HTC Vive — modelled creatures, a walkable
+              prehistoric scene and interactions designed to hold attention without a tutorial.
+            </p>
+            <ul class="work-tools">
+              <li>HTC Vive</li>
+              <li>3D modelling</li>
+              <li>Interactive design</li>
+            </ul>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-top">
+              <span class="work-tag">Simulation</span>
+              <span class="work-year">Highlights</span>
+            </div>
+            <h3>VR “Flood Fighter” simulation</h3>
+            <p>
+              Contributed to a VR flood-safety simulation — building scenes and interactions
+              that put people inside a hazard instead of explaining it to them on a slide.
+            </p>
+            <ul class="work-tools">
+              <li>Unity</li>
+              <li>Level building</li>
+              <li>Team collaboration</li>
+            </ul>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-top">
+              <span class="work-tag">Mentoring</span>
+              <span class="work-year">2018 · 2023</span>
+            </div>
+            <h3>FTC robotics &amp; Technovation teams</h3>
+            <p>
+              Coached FIRST Tech Challenge and Technovation app teams from first idea
+              to competition readiness, and mentored students in 3D modelling with Blender and Tinkercad.
+            </p>
+            <ul class="work-tools">
+              <li>FTC robotics</li>
+              <li>Technovation</li>
+              <li>Blender · Tinkercad</li>
+            </ul>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-top">
+              <span class="work-tag">Workshops</span>
+              <span class="work-year">2018 — 2023</span>
+            </div>
+            <h3>STEAM workshops across Delhi NCR</h3>
+            <p>
+              Hands-on AR/VR, prototyping and troubleshooting sessions for schools and colleges,
+              plus project-based STEM curriculum and the “Dr. Kalam STEAM Dream” project.
+            </p>
+            <ul class="work-tools">
+              <li>Workshop facilitation</li>
+              <li>A-Frame · Unity</li>
+              <li>Curriculum design</li>
+            </ul>
+          </article>
+
+          <article class="work-card work-card-site reveal">
+            <div class="work-top">
+              <span class="work-tag">This site</span>
+              <span class="work-year">Open source</span>
+            </div>
+            <h3>A portfolio with no build step</h3>
+            <p>
+              Hand-written HTML, CSS and vanilla JS — light/dark themes, a branded preloader,
+              copy-to-clipboard and full structured data. One commit, one Pages build, zero dependencies.
+            </p>
+            <ul class="work-tools">
+              <li>HTML · CSS · JS</li>
+              <li>GitHub Pages</li>
+              <li><a href="https://github.com/devbitx/devbitx.github.io" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="work-also reveal">
+          Also: Global Game Jam 2018 · guest speaker at the IGDTUW induction programme · languages:
+          English, Hindi, Garhwali.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">02 — Experience</p>
+          <h2 class="section-title" id="experience-title">The path here</h2>
+          <p class="section-lead">
+            Production line, IT desk, classrooms and sourcing desks — five roles that add up to
+            someone who can read a spec sheet, a trade report and a room of students.
+          </p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-when">
+              <span class="timeline-range">Nov 2023 — Present</span>
+              <span class="timeline-badge">Current</span>
+            </div>
+            <div class="timeline-body">
+              <h3>R&amp;D Operations &amp; Sales Executive</h3>
+              <p class="timeline-org">Textrades Associates</p>
+              <ul class="timeline-points">
+                <li>Analyse import-export trade data to surface opportunities and generate sales leads.</li>
+                <li>Source technical textile raw material and narrow fabrics, negotiating prices with manufacturers in China and Taiwan.</li>
+                <li>Own structured R&amp;D documentation and reporting, and improve the company's presence across trade portals and the website.</li>
+                <li>Run structured sales development with the R&amp;D team to take products into new sectors.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-when">
+              <span class="timeline-range">Dec 2021 — Nov 2023</span>
+            </div>
+            <div class="timeline-body">
+              <h3>STEAM Facilitator</h3>
+              <p class="timeline-org">STEAMedu Pvt. Ltd.</p>
+              <ul class="timeline-points">
+                <li>Mentored students in 3D modelling with Blender and Tinkercad.</li>
+                <li>Ran hands-on AR/VR, prototyping, design and troubleshooting workshops using Unity and A-Frame.</li>
+                <li>Designed project-based STEM sessions, guided FTC and Technovation teams, and produced social-media content.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-when">
+              <span class="timeline-range">Feb 2018 — Jul 2020</span>
+            </div>
+            <div class="timeline-body">
+              <h3>STEAM Volunteer</h3>
+              <p class="timeline-org">Programming Club</p>
+              <ul class="timeline-points">
+                <li>Delivered STEAM workshops across Delhi NCR schools and colleges.</li>
+                <li>Coached FTC robotics and Technovation app-development teams to competition readiness.</li>
+                <li>Produced educational videos, managed curriculum research and launched the “Dr. Kalam STEAM Dream” project.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-when">
+              <span class="timeline-range">Jul — Nov 2017</span>
+            </div>
+            <div class="timeline-body">
+              <h3>IT Admin Support</h3>
+              <p class="timeline-org">Trux App Pvt. Ltd.</p>
+              <ul class="timeline-points">
+                <li>Provided desktop, peripheral and network support across the company.</li>
+                <li>Monitored firewall policy, restricted access to selected sites and maintained routine firewall backups.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-when">
+              <span class="timeline-range">Oct 2016 — Feb 2017</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Assistant Engineer</h3>
+              <p class="timeline-org">SHV LED Pvt. Ltd.</p>
+              <ul class="timeline-points">
+                <li>Assembled LED bulbs, street lights and tube lights on the production line.</li>
+                <li>Diagnosed and resolved circuit faults to minimise downtime.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="edu">
+          <div class="edu-side reveal">
+            <p class="kicker">Education</p>
+            <h3 class="edu-title">Electronics, then everything else</h3>
+            <p class="edu-foot">Languages: English, Hindi, Garhwali.</p>
           </div>
-          <div class="contact-row">
-            <a href="mailto:sales13@texassociates.com">sales13@texassociates.com</a>
-            <button class="copy-btn" data-copy="sales13@texassociates.com" aria-label="Copy technical textiles email">copy</button>
+          <div class="edu-grid">
+            <article class="edu-card reveal">
+              <p class="edu-period">2013 — 2016</p>
+              <h4>Diploma, Electronics &amp; Communication</h4>
+              <p class="edu-org">Ambedkar DSEU Shakarpur Campus · BTE Delhi</p>
+            </article>
+            <article class="edu-card reveal">
+              <p class="edu-period">2013</p>
+              <h4>Senior Secondary, Science</h4>
+              <p class="edu-org">Rajkiya Sarvodaya Bal Vidyalaya · CBSE</p>
+            </article>
           </div>
-          <div class="contact-row">
-            <a href="https://www.linkedin.com/in/sagarnayal/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            <span class="contact-meta">Dwarka Mor, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <p class="kicker">03 — Contact</p>
+          <h2 class="section-title" id="contact-title">Let's talk sourcing, products or AR</h2>
+          <p class="section-lead">
+            Open to R&amp;D and sourcing roles, supplier-side collaborations and AR/VR
+            projects. Technical textile enquiries go straight to the R&amp;D desk.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:sagar.nayal@zohomail.in?subject=Hello%20Sagar">Email me <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/sagarnayal/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="assets/docs/Sagar_Nayal_CV.pdf" download>CV <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="fact-note">Sales13 is the R&amp;D desk for technical textiles and narrow fabric enquiries.</p>
-        </article>
-      </aside>
-    </div>
+          <p class="contact-meta">Based in Dwarka Mor, New Delhi · <a href="mailto:sales13@texassociates.com">sales13@texassociates.com</a> for narrow fabric enquiries</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Sagar Nayal</p>
       <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
         <a href="links.html">Links</a>
         <a href="sitemap.xml">Sitemap</a>
         <a href="mailto:sagar.nayal@zohomail.in">Email</a>

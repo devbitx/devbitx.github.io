@@ -1,5 +1,6 @@
 /* Sagar Nayal — landing page behaviour
-   Theme (light by default), copy buttons, footer year, toast. */
+   Theme (light by default), copy buttons, footer year, toast,
+   scroll reveal and section scroll-spy. */
 (function () {
   'use strict';
 
@@ -8,6 +9,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var toast = document.getElementById('toast');
   var CHROME_COLOR = { light: '#f7f3fd', dark: '#0e0817' };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------------------------------------------------------
      Theme — light unless the visitor saved a choice
@@ -80,4 +82,43 @@
   --------------------------------------------------------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------------------------------------------------------
+     Reveal on scroll — fail open when motion or observers are off
+  --------------------------------------------------------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------------------------------------------------------
+     Scroll-spy for the Work / Experience nav links
+  --------------------------------------------------------- */
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-anchor'));
+  var spySections = navAnchors.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  }).filter(Boolean);
+
+  if (!reduceMotion && 'IntersectionObserver' in window && spySections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var active = navAnchors[spySections.indexOf(entry.target)];
+        navAnchors.forEach(function (link) { link.classList.remove('is-active'); });
+        if (active) active.classList.add('is-active');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    spySections.forEach(function (section) { spy.observe(section); });
+  }
 })();

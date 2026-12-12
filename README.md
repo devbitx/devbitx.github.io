@@ -1,18 +1,21 @@
 # Sagar Nayal — Portfolio
 
-A single-screen static portfolio for Sagar Nayal. No build step, no dependencies, no framework.
+A static portfolio for Sagar Nayal. No build step, no dependencies, no framework.
 
 ## What's on the page
 
-Everything fits in one viewport on desktop (it stacks gently on phones, ~1.5 screens):
-
-- **Intro** — name, one-line role, a two-line pitch, email/CV buttons and three stats
+- **Hero** — name, one-line role, a two-line pitch, email/CV buttons and three stats; fills the first viewport
 - **Quick facts** — current role, focus areas and contact details with copy buttons
-- **Contact** — general email `sagar.nayal@zohomail.in`; technical textiles / narrow fabric enquiries go to `sales13@texassociates.com`
+- **Work** — six cards: sourcing/trade-data pipeline, VR dinosaur, Flood Fighter simulation, robotics and Technovation coaching, STEAM workshops, and this site itself
+- **Experience** — a five-role timeline (2016 → present) with outcomes, plus education and languages
+- **Contact** — a closing panel with email, LinkedIn and CV actions (`#contact`, linked from `links.html`)
+- **Contact details** — general email `sagar.nayal@zohomail.in`; technical textiles / narrow fabric enquiries go to `sales13@texassociates.com`
 - **Theme** — light mode by default; sun/moon toggle in the nav (choice saved in `localStorage` under `sagar-theme`, shared with `links.html`)
 - **Links page** — `links.html`, a linktree-style page for all social/contact links
 - **Header quote** — a small Sanskrit strip ("कृष्णः सदा सहायते") above the menu; edit `.quote-bar` in `index.html`
 - **Loading screen** — a short branded preloader, shared by both pages (`css/preloader.css`, `js/preloader.js`)
+
+All section content comes from `assets/docs/Sagar_Nayal_CV.pdf`, so the page and the CV stay in sync.
 
 Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 
@@ -51,9 +54,9 @@ Then open `http://localhost:8000`.
 
 ## Customize
 
-- **Content**: edit `index.html` — the hero copy, the three stat figures and the three fact cards are all plain markup.
-- **Styles**: colours live as CSS variables at the top of `css/base.css` (dark and light blocks). Page layout and breakpoints are in `css/landing.css`.
-- **Behaviour**: `js/app.js` handles the theme toggle, copy buttons and footer year — about 80 lines, no dependencies.
+- **Content**: edit `index.html` — the hero copy, stats, work cards, timeline entries and contact panel are all plain markup.
+- **Styles**: colours live as CSS variables at the top of `css/base.css` (dark and light blocks). Page layout, timeline, work grid and breakpoints are in `css/landing.css`.
+- **Behaviour**: `js/app.js` handles the theme toggle, copy buttons, footer year, scroll reveal and nav scroll-spy — no dependencies.
 - **Social links**: edit the cards in `links.html`. Create a new `.link-card` anchor for any profile you want to add, and mirror it in the `sameAs` array of the JSON-LD block.
 - **CV**: replace `assets/docs/Sagar_Nayal_CV.pdf` (keep the same name, or update the links in `index.html`).
 
