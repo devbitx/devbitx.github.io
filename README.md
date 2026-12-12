@@ -22,21 +22,25 @@ Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 ## Structure
 
 ```text
-portfolio/
-├── index.html              # Landing page (single screen)
+.
+├── index.html              # Landing page (hero, work, experience, contact)
 ├── links.html              # Linktree-style social links page
 ├── css/
 │   ├── base.css            # Theme tokens, reset, shared utilities
-│   ├── landing.css         # Landing page layout (header, hero, cards, footer)
+│   ├── landing.css         # Landing layout, work grid, timeline, contact
 │   ├── links.css           # Links page styles (self-contained theme)
 │   └── preloader.css       # Shared loading screen
 ├── js/
-│   ├── app.js              # Theme, copy buttons, footer year, toast
+│   ├── app.js              # Theme, copy, year, toast, reveal, scroll-spy
 │   ├── links.js            # Theme, share, placeholder link handling
 │   └── preloader.js        # Shared loading screen logic
+├── cv/
+│   ├── cv.html             # CV source (A4 print layout)
+│   ├── cv.css              # CV print stylesheet
+│   └── build.sh            # Regenerates the PDF with headless Chrome
 ├── assets/
 │   ├── docs/
-│   │   └── Sagar_Nayal_CV.pdf   # Downloadable CV
+│   │   └── Sagar_Nayal_CV.pdf   # Downloadable CV (generated from cv/)
 │   └── images/             # Favicon, Apple touch icon, social preview
 └── README.md
 ```
@@ -58,7 +62,7 @@ Then open `http://localhost:8000`.
 - **Styles**: colours live as CSS variables at the top of `css/base.css` (dark and light blocks). Page layout, timeline, work grid and breakpoints are in `css/landing.css`.
 - **Behaviour**: `js/app.js` handles the theme toggle, copy buttons, footer year, scroll reveal and nav scroll-spy — no dependencies.
 - **Social links**: edit the cards in `links.html`. Create a new `.link-card` anchor for any profile you want to add, and mirror it in the `sameAs` array of the JSON-LD block.
-- **CV**: replace `assets/docs/Sagar_Nayal_CV.pdf` (keep the same name, or update the links in `index.html`).
+- **CV**: edit `cv/cv.html` and run `bash cv/build.sh` to regenerate `assets/docs/Sagar_Nayal_CV.pdf`. It renders a single A4 page with headless Chrome using the local DejaVu Sans font; the result is real selectable text with clickable links, so it stays readable to applicant-tracking systems. Requires Chromium (`CHROME_PATH` overrides the binary).
 
 ## SEO
 

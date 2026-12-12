@@ -1,0 +1,200 @@
+/* CV stylesheet — A4 print layout, single column, DejaVu Sans.
+   Rendered with headless Chrome to assets/docs/Sagar_Nayal_CV.pdf. */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm 10mm;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DejaVu Sans', 'DejaVu Sans Condensed', sans-serif;
+  font-size: 8.7pt;
+  line-height: 1.31;
+  color: #1c1a22;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+a {
+  color: #1c1a22;
+  text-decoration: none;
+}
+
+strong { font-weight: 700; }
+
+/* ---- Header ---- */
+.cv-head {
+  padding-bottom: 6pt;
+  border-bottom: 1.6pt solid #3d1a6e;
+}
+
+.cv-head h1 {
+  margin: 0;
+  font-size: 22pt;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #2a1050;
+}
+
+.cv-role {
+  margin: 5pt 0 0;
+  font-size: 9.2pt;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #3d1a6e;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2pt 0;
+  margin: 5pt 0 0;
+  font-size: 8.1pt;
+  color: #3a3742;
+}
+
+.cv-contact > * { white-space: nowrap; }
+.cv-contact > *:not(:last-child)::after {
+  content: '·';
+  margin: 0 5pt;
+  color: #8a8496;
+}
+
+/* ---- Sections ---- */
+.cv-section {
+  margin-top: 6pt;
+  page-break-inside: avoid;
+}
+
+.cv-section h2 {
+  margin: 0 0 4.5pt;
+  padding-bottom: 2pt;
+  border-bottom: .6pt solid #cfc6dd;
+  font-size: 8.4pt;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #3d1a6e;
+}
+
+.cv-section > p { margin: 0; }
+
+/* ---- Skills ---- */
+.skills {
+  margin: 0;
+  display: grid;
+  gap: 2.5pt;
+}
+
+.skills > div {
+  display: grid;
+  grid-template-columns: 118pt 1fr;
+  gap: 8pt;
+}
+
+.skills dt {
+  font-weight: 700;
+  font-size: 8.4pt;
+}
+
+.skills dd {
+  margin: 0;
+  color: #33303a;
+}
+
+/* ---- Experience ---- */
+.job { margin-bottom: 5pt; page-break-inside: avoid; }
+.job:last-child { margin-bottom: 0; }
+
+.job-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10pt;
+}
+
+.job-head h3 {
+  margin: 0;
+  font-size: 9.6pt;
+  line-height: 1.25;
+}
+
+.job-date {
+  flex: 0 0 auto;
+  font-size: 8.1pt;
+  font-weight: 700;
+  color: #5b5270;
+  white-space: nowrap;
+}
+
+.job-org {
+  font-size: 8.7pt;
+  font-weight: 400;
+  font-style: italic;
+  color: #3d1a6e;
+  white-space: nowrap;
+}
+
+.job ul {
+  margin: 3pt 0 0;
+  padding-left: 11pt;
+}
+
+.job li { margin-bottom: 1.2pt; }
+
+.job-compact ul { margin-top: 2pt; }
+
+/* ---- Highlights ---- */
+.highlights {
+  margin: 0;
+  padding-left: 11pt;
+}
+
+.highlights li { margin-bottom: 2.2pt; }
+
+/* ---- Education ---- */
+.edu-grid {
+  display: grid;
+  gap: 2.5pt;
+}
+
+.edu-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10pt;
+}
+
+.edu-date {
+  flex: 0 0 auto;
+  font-size: 8.1pt;
+  color: #5b5270;
+  white-space: nowrap;
+}
+
+.edu-lang { margin-top: 5pt !important; }
+
+/* ---- Footer ---- */
+.cv-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10pt;
+  margin-top: 10pt;
+  padding-top: 4pt;
+  border-top: .6pt solid #cfc6dd;
+  font-size: 7.4pt;
+  color: #6a6476;
+}
+
+@media print {
+  .cv-section { break-inside: avoid; }
+  .job { break-inside: avoid; }
+}
