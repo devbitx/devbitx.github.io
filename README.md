@@ -4,7 +4,7 @@ A static portfolio for Sagar Nayal. No build step, no dependencies, no framework
 
 ## What's on the page
 
-- **Hero** — name, one-line role, a two-line pitch, email/CV buttons and three stats; fills the first viewport
+- **Hero** — "HELLO, I'M SAGAR NAYAL" intro, headline "Research. Build. Explore.", the positioning paragraph, and CTAs *Explore My Work*, *Download CV*, *Let's Collaborate*; fills the first viewport
 - **Quick facts** — current role, focus areas and contact details with copy buttons
 - **Work** — six cards: sourcing/trade-data pipeline, VR dinosaur, Flood Fighter simulation, robotics and Technovation coaching, STEAM workshops, and this site itself
 - **Experience** — a five-role timeline (2016 → present) with outcomes, plus education and languages
@@ -12,6 +12,7 @@ A static portfolio for Sagar Nayal. No build step, no dependencies, no framework
 - **Contact details** — general email `sagar.nayal@zohomail.in`; technical textiles / narrow fabric enquiries go to `sales13@texassociates.com`
 - **Theme** — light mode by default; sun/moon toggle in the nav (choice saved in `localStorage` under `sagar-theme`, shared with `links.html`)
 - **Links page** — `links.html`, a linktree-style page for all social/contact links
+- **DevbitX Journal** — `journal.html` lists microblogs and longer articles, with copy-link, LinkedIn and X sharing per article
 - **Header quote** — a small Sanskrit strip ("कृष्णः सदा सहायते") above the menu; edit `.quote-bar` in `index.html`
 - **Loading screen** — a short branded preloader, shared by both pages (`css/preloader.css`, `js/preloader.js`)
 
@@ -25,10 +26,17 @@ Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 .
 ├── 404.html                 # GitHub Pages custom 404 (served at https://devbitx.github.io/anything-missing)
 ├── index.html              # Landing page (hero, work, experience, contact)
+├── journal.html            # DevbitX Journal listing (microblogs + articles)
 ├── links.html              # Linktree-style social links page
+├── admin/
+│   ├── index.html          # Decap CMS entry
+│   └── config.yml          # Decap config (GitHub backend, editorial workflow)
+├── articles/
+│   ├── hello-microblog.md # Sample microblog (published)
+│   └── building-the-devbitx-cv.md # Sample article (published)
 ├── css/
 │   ├── base.css            # Theme tokens, reset, shared utilities
-│   ├── landing.css         # Landing layout, work grid, timeline, contact
+│   ├── landing.css         # Landing layout, work grid, timeline, contact, journal styles
 │   ├── links.css           # Links page styles (self-contained theme)
 │   └── preloader.css       # Shared loading screen
 ├── js/
@@ -42,7 +50,9 @@ Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 ├── assets/
 │   ├── docs/
 │   │   └── Sagar_Nayal_CV.pdf   # Downloadable CV (generated from cv/)
-│   └── images/             # Favicon, Apple touch icon, social preview
+│   ├── images/
+│   │   ├── work/           # Work card placeholders (01-trade-data.png … 06-stem-workshops.png)
+│   │   └── images/        # Favicon, Apple touch icon, social preview
 └── README.md
 ```
 
@@ -64,6 +74,7 @@ Then open `http://localhost:8000`.
 - **Behaviour**: `js/app.js` handles the theme toggle, copy buttons, footer year, scroll reveal and nav scroll-spy — no dependencies.
 - **Social links**: edit the cards in `links.html`. Create a new `.link-card` anchor for any profile you want to add, and mirror it in the `sameAs` array of the JSON-LD block.
 - **CV**: edit `cv/cv.html` and run `bash cv/build.sh` to regenerate `assets/docs/Sagar_Nayal_CV.pdf`. It renders a single A4 page with headless Chrome using the local DejaVu Sans font; the result is real selectable text with clickable links, so it stays readable to applicant-tracking systems. Requires Chromium (`CHROME_PATH` overrides the binary).
+- **Journal**: edit `articles/*.md` (front matter: `title`, `date`, `category`, `tags`) or use the Decap CMS at `admin/index.html`. Articles with `draft: true` are excluded from the public build; with `publish_mode: editorial_workflow`, new items are submitted as pull requests. Copy-link, LinkedIn and X share buttons are on each journal card.
 
 ## SEO
 
@@ -76,4 +87,4 @@ Then open `http://localhost:8000`.
 
 ## Deploy
 
-Upload the contents of `portfolio/` to any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, or any web server). No build step required.
+The site is fully static (GitHub Pages, legacy build from `main`, no build step). The only build step is the CV PDF (`bash cv/build.sh`).

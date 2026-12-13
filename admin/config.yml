@@ -1,0 +1,23 @@
+# Decap CMS configuration for the DevbitX Journal.
+# Authentication uses GitHub (via the Decap Turbo OAuth service or your own OAuth app).
+# publish_mode: editorial_workflow means unpublished items are submitted as pull
+# requests and never reach the main branch, so drafts are excluded from the
+# public GitHub Pages build.
+backend:
+  name: github
+  repo: devbitx/devbitx.github.io
+  branch: main
+site_url: https://devbitx.github.io/
+publish_mode: editorial_workflow
+collections:
+  - name: articles
+    label: Articles
+    folder: articles
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Category", name: "category", widget: "select", options: ["Microblog", "Article"]}
+      - {label: "Tags", name: "tags", widget: "list", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
