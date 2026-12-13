@@ -147,8 +147,9 @@
           <h2 class="section-title" id="journal-title">DevbitX Journal</h2>
           <p class="section-lead">
             Short thoughts and microblogs, plus longer articles and write-ups. Tap a card (or its
-            <strong>Read post</strong> button) to open the full post, or press <strong>Share</strong>
-            to send it to someone.
+            <strong>Read post</strong> button) to open the full post, and tap the card again (or the
+            <strong>Close</strong> button in the article) to close it — or press
+            <strong>Share</strong> to send it to someone.
           </p>
         </header>
 
@@ -708,14 +709,20 @@
       }
     });
 
-    /* Whole card is clickable; links and buttons keep their own behaviour. */
+    /* Whole card is clickable; links and buttons keep their own behaviour.
+       Tapping the card of the open post closes it again. */
     listEl.addEventListener('click', function (event) {
       var target = event.target;
       if (!target || !target.closest) return;
       if (target.closest('a, button')) return;
       var card = target.closest('[data-slug]');
       if (!card) return;
-      location.hash = 'article-' + card.getAttribute('data-slug');
+      var slug = card.getAttribute('data-slug');
+      if (location.hash === '#article-' + slug) {
+        closeArticle();
+        return;
+      }
+      location.hash = 'article-' + slug;
     });
 
     window.addEventListener('hashchange', function () { syncFromHash(true); });
