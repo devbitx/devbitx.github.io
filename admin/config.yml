@@ -6,7 +6,6 @@
 backend:
   name: turbo-github
   turbo_site_id: 6de92de3-562e-426a-b747-b6dd9ac946c4
-  branch: main
 site_url: https://devbitx.github.io/
 publish_mode: editorial_workflow
 collections:
