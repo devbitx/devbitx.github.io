@@ -12,7 +12,7 @@ A static portfolio for Sagar Nayal. No build step, no dependencies, no framework
 - **Contact details** — general email `sagar.nayal@zohomail.in`; technical textiles / narrow fabric enquiries go to `sales13@texassociates.com`
 - **Theme** — light mode by default; sun/moon toggle in the nav (choice saved in `localStorage` under `sagar-theme`, shared with `links.html`)
 - **Links page** — `links.html`, a linktree-style page for all social/contact links
-- **DevbitX Journal** — `journal.html` lists microblogs and longer articles, with copy-link, LinkedIn and X sharing per article
+- **DevbitX Journal** — `journal.html` loads published posts from `articles/` automatically (GitHub API, jsDelivr fallback), with copy-link, LinkedIn and X sharing per article
 - **Header quote** — a small Sanskrit strip ("कृष्णः सदा सहायते") above the menu; edit `.quote-bar` in `index.html`
 - **Loading screen** — a short branded preloader, shared by both pages (`css/preloader.css`, `js/preloader.js`)
 
@@ -31,9 +31,7 @@ Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 ├── admin/
 │   ├── index.html          # Decap CMS entry
 │   └── config.yml          # Decap config (GitHub backend, editorial workflow)
-├── articles/
-│   ├── hello-microblog.md # Sample microblog (published)
-│   └── building-the-devbitx-cv.md # Sample article (published)
+├── articles/               # Journal posts (markdown + front matter); listed automatically
 ├── css/
 │   ├── base.css            # Theme tokens, reset, shared utilities
 │   ├── landing.css         # Landing layout, work grid, timeline, contact, journal styles
@@ -74,7 +72,7 @@ Then open `http://localhost:8000`.
 - **Behaviour**: `js/app.js` handles the theme toggle, copy buttons, footer year, scroll reveal and nav scroll-spy — no dependencies.
 - **Social links**: edit the cards in `links.html`. Create a new `.link-card` anchor for any profile you want to add, and mirror it in the `sameAs` array of the JSON-LD block.
 - **CV**: edit `cv/cv.html` and run `bash cv/build.sh` to regenerate `assets/docs/Sagar_Nayal_CV.pdf`. It renders a single A4 page with headless Chrome using the local DejaVu Sans font; the result is real selectable text with clickable links, so it stays readable to applicant-tracking systems. Requires Chromium (`CHROME_PATH` overrides the binary).
-- **Journal**: edit `articles/*.md` (front matter: `title`, `date`, `category`, `tags`) or use the Decap CMS at `admin/index.html`. Articles with `draft: true` are excluded from the public build; with `publish_mode: editorial_workflow`, new items are submitted as pull requests. Copy-link, LinkedIn and X share buttons are on each journal card.
+- **Journal**: edit `articles/*.md` (front matter: `title`, `date`, `category`, `tags`) or use the Decap CMS at `admin/index.html`. `journal.html` reads the `articles/` folder from the repo on page load, so anything merged into `main` appears automatically — no HTML editing needed. Items with `draft: true` are hidden; with `publish_mode: editorial_workflow`, new items stay as pull requests until published. Copy-link, LinkedIn and X share buttons are on each journal card and article view.
 - **Journal admin**: `admin/index.html` runs Decap CMS. Authentication uses Decap Turbo (hosted). Setup: (1) sign up at https://turbo.decapcms.org/signup and create an organization; (2) connect GitHub from the organization's **Git connection** page by installing the **Decap Turbo** GitHub App (slug `decap-turbo`) on the GitHub account that owns the repo (`devbitx`) — direct link: https://github.com/apps/decap-turbo; (3) create a site for this repo (repo `devbitx/devbitx.github.io`, branch `main`, config path `admin/config.yml`, admin URL `https://devbitx.github.io/admin`); (4) copy the `Site ID` (a UUID) from the site's Overview tab and set it in `admin/config.yml`:
   ```yaml
   backend:

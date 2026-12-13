@@ -126,8 +126,8 @@
         <span class="brand-name">sagar<span class="accent">.</span></span>
       </a>
       <div class="nav-actions">
-        <a class="nav-link nav-anchor" href="#work">Work</a>
-        <a class="nav-link nav-anchor" href="#experience">Experience</a>
+        <a class="nav-link nav-anchor" href="index.html#work">Work</a>
+        <a class="nav-link nav-anchor" href="index.html#experience">Experience</a>
         <a class="nav-link" href="journal.html">Journal <span aria-hidden="true">↗</span></a>
         <a class="nav-link" href="assets/docs/Sagar_Nayal_CV.pdf" download>CV <span aria-hidden="true">↓</span></a>
         <a class="nav-link" href="links.html">Links <span aria-hidden="true">↗</span></a>
@@ -150,32 +150,15 @@
           </p>
         </header>
 
-        <div class="journal-list">
-          <article class="journal-card reveal">
-            <h3><a href="#article-hello-microblog" class="journal-title">Hello, Microblog</a></h3>
-            <p class="journal-meta">2026-12-01 · Microblog</p>
-            <p class="journal-summary">A short thought to open the journal.</p>
-            <div class="journal-actions">
-              <button class="copy-btn" data-copy="https://devbitx.github.io/articles/hello-microblog.md" aria-label="Copy article link">copy</button>
-              <a class="nav-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdevbitx.github.io%2Farticles%2Fhello-microblog.md" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="nav-link" href="https://twitter.com/intent/tweet?text=Read%3A%20Hello,%20Microblog&url=https%3A%2F%2Fdevbitx.github.io%2Farticles%2Fhello-microblog.md" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="journal-card reveal">
-            <h3><a href="#article-building-the-devbitx-cv" class="journal-title">Building the DevbitX CV</a></h3>
-            <p class="journal-meta">2026-12-05 · Article</p>
-            <p class="journal-summary">How the one-page A4 CV was built from source with headless Chrome.</p>
-            <div class="journal-actions">
-              <button class="copy-btn" data-copy="https://devbitx.github.io/articles/building-the-devbitx-cv.md" aria-label="Copy article link">copy</button>
-              <a class="nav-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdevbitx.github.io%2Farticles%2Fbuilding-the-devbitx-cv.md" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="nav-link" href="https://twitter.com/intent/tweet?text=Read%3A%20Building%20the%20DevbitX%20CV&url=https%3A%2F%2Fdevbitx.github.io%2Farticles%2Fbuilding-the-devbitx-cv.md" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+        <div class="journal-list" id="journal-list" aria-live="polite">
+          <p class="journal-status">Loading journal…</p>
         </div>
+        <noscript>
+          <p class="journal-status">This journal loads its posts with JavaScript. Browse them directly on
+            <a href="https://github.com/devbitx/devbitx.github.io/tree/main/articles">GitHub</a>.</p>
+        </noscript>
 
-        <div id="article-hello-microblog" class="article-view" style="display:none"></div>
-        <div id="article-building-the-devbitx-cv" class="article-view" style="display:none"></div>
+        <div id="article-views"></div>
       </div>
     </section>
   </main>
@@ -183,8 +166,8 @@
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Sagar Nayal</p>
       <div class="footer-links">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
         <a href="links.html">Links</a>
         <a href="sitemap.xml">Sitemap</a>
         <a href="mailto:sagar.nayal@zohomail.in">Email</a>
@@ -193,56 +176,488 @@
   </footer>  <script>
   (function () {
     'use strict';
-    var ARTICLES = [
-      { id: 'article-hello-microblog', path: 'articles/hello-microblog.md' },
-      { id: 'article-building-the-devbitx-cv', path: 'articles/building-the-devbitx-cv.md' }
-    ];
-    function escapeHtml(t) {
-      return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    /* Articles are read straight from the repository, so anything published
+       through Decap CMS (merged into main) shows up here automatically. */
+    var CFG = {
+      owner: 'devbitx',
+      repo: 'devbitx.github.io',
+      branch: 'main',
+      dir: 'articles',
+      site: 'https://devbitx.github.io/'
+    };
+    var SITE_TITLE = document.title;
+    var listEl = document.getElementById('journal-list');
+    var viewsEl = document.getElementById('article-views');
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var articles = [];
+
+    /* ---------------- helpers ---------------- */
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-    function stripFrontMatter(t) {
-      var m = t.match(/^---\n[\s\S]*?\n---\n/);
-      if (m) t = t.replace(m[0], '');
-      return t;
+
+    function safeUrl(url) {
+      var u = String(url || '').trim().replace(/["'<>]/g, '');
+      return /^(https?:\/\/|mailto:|\/|\.{0,2}\/|#)/i.test(u) ? u : '#';
     }
-    function md2html(text) {
+
+    /* Minimal inline markdown, used when the marked library is unavailable. */
+    function inline(text) {
+      var s = escapeHtml(text);
+      s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
+        return '<img src="' + safeUrl(src) + '" alt="' + alt + '" loading="lazy">';
+      });
+      s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
+        var ext = /^https?:\/\//i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<a href="' + safeUrl(href) + '"' + ext + '>' + label + '</a>';
+      });
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+      s = s.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
+      return s;
+    }
+
+    /* Minimal block-level markdown renderer (headings, lists, quotes, code, rules). */
+    function md2html(source) {
+      var lines = String(source).replace(/\r\n?/g, '\n').split('\n');
       var out = [];
-      var blocks = text.split(/\n\n+/);
-      blocks.forEach(function (block) {
-        var lines = block.split('\n');
-        if (/^#{1,6}\s/.test(block.trim())) {
-          var m = block.match(/^(#{1,6})\s+(.*)/);
-          if (m) { out.push('<h' + m[1].length + '>' + escapeHtml(m[2]) + '</h' + m[1].length + '>'); return; }
-        }
-        var list = [];
-        var para = [];
-        lines.forEach(function (l) {
-          if (/^[-*] /.test(l)) {
-            if (para.length) { out.push('<p>' + para.join(' ') + '</p>'); para = []; }
-            list.push('<li>' + escapeHtml(l.replace(/^[-*] /, '')) + '</li>');
-          } else if (l.trim() === '') {
-            if (para.length) { out.push('<p>' + para.join(' ') + '</p>'); para = []; }
-          } else {
-            para.push(escapeHtml(l.trim()));
+      var para = [];
+      var quote = [];
+      var list = null;
+      var i = 0;
+
+      function flushPara() {
+        if (!para.length) return;
+        out.push('<p>' + inline(para.join(' ')) + '</p>');
+        para = [];
+      }
+      function flushList() {
+        if (!list) return;
+        out.push('<' + list.tag + '>' + list.items.map(function (item) {
+          return '<li>' + inline(item) + '</li>';
+        }).join('') + '</' + list.tag + '>');
+        list = null;
+      }
+      function flushQuote() {
+        if (!quote.length) return;
+        out.push('<blockquote><p>' + inline(quote.join(' ')) + '</p></blockquote>');
+        quote = [];
+      }
+      function flushAll() { flushPara(); flushList(); flushQuote(); }
+
+      while (i < lines.length) {
+        var line = lines[i];
+        var trimmed = line.trim();
+
+        if (!trimmed) { flushAll(); i++; continue; }
+
+        if (/^(`{3,}|~{3,})/.test(trimmed)) {
+          flushAll();
+          var marker = trimmed.charAt(0);
+          var size = trimmed.match(/^(`+|~+)/)[0].length;
+          var code = [];
+          i++;
+          while (i < lines.length) {
+            var closing = lines[i].trim();
+            if (closing.charAt(0) === marker && closing.length >= size && /^[`~]+$/.test(closing)) { i++; break; }
+            code.push(lines[i]);
+            i++;
           }
-        });
-        if (para.length) out.push('<p>' + para.join(' ') + '</p>');
-        if (list.length) { var ul = '<ul>' + list.join('') + '</ul>'; out.push(ul); }
-      });
-      return out.join('');
-    }
-    ARTICLES.forEach(function (a) {
-      var el = document.getElementById(a.id);
-      if (!el) return;
-      fetch(a.path).then(function (r) { return r.text(); }).then(function (t) {
-        t = stripFrontMatter(t);
-        if (typeof window.marked === 'function') {
-          el.innerHTML = window.marked.parse(t);
-        } else {
-          el.innerHTML = md2html(t);
+          out.push('<pre><code>' + escapeHtml(code.join('\n')) + '</code></pre>');
+          continue;
         }
+
+        var heading = trimmed.match(/^(#{1,6})\s+(.*)$/);
+        if (heading) {
+          flushAll();
+          var level = heading[1].length;
+          out.push('<h' + level + '>' + inline(heading[2]) + '</h' + level + '>');
+          i++;
+          continue;
+        }
+
+        if (/^([-*_])(\s*\1){2,}\s*$/.test(trimmed)) {
+          flushAll();
+          out.push('<hr>');
+          i++;
+          continue;
+        }
+
+        if (/^>\s?/.test(line)) {
+          flushPara();
+          flushList();
+          quote.push(line.replace(/^>\s?/, ''));
+          i++;
+          continue;
+        }
+
+        var ul = line.match(/^\s*[-*+]\s+(.*)$/);
+        var ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+        if (ul || ol) {
+          flushPara();
+          flushQuote();
+          var tag = ul ? 'ul' : 'ol';
+          if (!list || list.tag !== tag) { flushList(); list = { tag: tag, items: [] }; }
+          list.items.push((ul || ol)[1]);
+          i++;
+          continue;
+        }
+
+        flushQuote();
+        flushList();
+        para.push(trimmed);
+        i++;
+      }
+      flushAll();
+      return out.join('\n');
+    }
+
+    function unquote(value) {
+      var v = String(value).trim();
+      if (v.length > 1 && ((v.charAt(0) === '"' && v.charAt(v.length - 1) === '"') ||
+          (v.charAt(0) === "'" && v.charAt(v.length - 1) === "'"))) {
+        v = v.slice(1, -1);
+      }
+      return v;
+    }
+
+    function parseFrontMatter(raw) {
+      var data = {};
+      var body = String(raw).replace(/^\uFEFF/, '');
+      var match = body.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+      if (!match) return { data: data, body: body };
+      body = body.slice(match[0].length);
+      var current = null;
+      match[1].split(/\r?\n/).forEach(function (line) {
+        if (!line.trim() || /^\s*#/.test(line)) return;
+        var item = line.match(/^\s*-\s+(.*)$/);
+        if (item && current) {
+          if (!Array.isArray(data[current])) data[current] = [];
+          data[current].push(unquote(item[1]));
+          return;
+        }
+        var pair = line.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
+        if (!pair) return;
+        current = pair[1];
+        var value = pair[2].trim();
+        data[current] = value === '' ? [] : unquote(value);
       });
+      Object.keys(data).forEach(function (key) {
+        if (Array.isArray(data[key]) && !data[key].length) data[key] = '';
+      });
+      return { data: data, body: body };
+    }
+
+    function formatDate(value) {
+      var d = new Date(value);
+      if (isNaN(d.getTime())) return String(value || '');
+      try {
+        return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) {
+        return d.toISOString().slice(0, 10);
+      }
+    }
+
+    function summarize(body) {
+      var text = String(body)
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/^#{1,6}\s+.*$/gm, ' ')
+        .replace(/^\s*[-*+]\s+/gm, '')
+        .replace(/[>*_`#]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (text.length > 180) text = text.slice(0, 177).replace(/\s+\S*$/, '') + '…';
+      return text;
+    }
+
+    function toast(message) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyText(text) {
+      var done = function (ok) { toast(ok ? 'Copied: ' + text : 'Copy failed — open the post and copy the URL'); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    }
+
+    /* ---------------- data loading ---------------- */
+
+    function listFromGitHub() {
+      var url = 'https://api.github.com/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dir + '?ref=' + CFG.branch;
+      return fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then(function (response) {
+        if (!response.ok) throw new Error('GitHub API ' + response.status);
+        return response.json();
+      }).then(function (items) {
+        if (!Array.isArray(items)) throw new Error('Unexpected GitHub API response');
+        return items.filter(function (item) {
+          return item.type === 'file' && /\.md$/i.test(item.name);
+        }).map(function (item) { return item.path; });
+      });
+    }
+
+    function listFromJsDelivr() {
+      var url = 'https://data.jsdelivr.com/v1/packages/gh/' + CFG.owner + '/' + CFG.repo + '@' + CFG.branch + '?structure=flat';
+      return fetch(url).then(function (response) {
+        if (!response.ok) throw new Error('jsDelivr API ' + response.status);
+        return response.json();
+      }).then(function (data) {
+        var prefix = '/' + CFG.dir + '/';
+        return (data.files || []).map(function (file) { return file.name; }).filter(function (name) {
+          return name.indexOf(prefix) === 0 && name.indexOf('/', prefix.length) === -1 && /\.md$/i.test(name);
+        }).map(function (name) { return name.slice(1); });
+      });
+    }
+
+    function fetchText(path) {
+      var url = 'https://raw.githubusercontent.com/' + CFG.owner + '/' + CFG.repo + '/' + CFG.branch + '/' + path;
+      return fetch(url).then(function (response) {
+        if (!response.ok) throw new Error('Could not load ' + path);
+        return response.text();
+      });
+    }
+
+    function toArticle(path, raw) {
+      var parsed = parseFrontMatter(raw);
+      var data = parsed.data;
+      var slug = path.replace(/^.*\//, '').replace(/\.md$/i, '');
+      var tags = Array.isArray(data.tags) ? data.tags : (data.tags ? [data.tags] : []);
+      return {
+        path: path,
+        slug: slug,
+        url: CFG.site + path,
+        title: data.title || slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '),
+        date: data.date || '',
+        category: data.category || 'Journal',
+        tags: tags,
+        draft: String(data.draft).toLowerCase() === 'true',
+        summary: summarize(parsed.body),
+        body: parsed.body
+      };
+    }
+
+    /* ---------------- rendering ---------------- */
+
+    function shareLink(href, label) {
+      var link = document.createElement('a');
+      link.className = 'nav-link';
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.innerHTML = escapeHtml(label) + ' <span aria-hidden="true">↗</span>';
+      return link;
+    }
+
+    function buildActions(article) {
+      var actions = document.createElement('div');
+      actions.className = 'journal-actions';
+
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copy-btn';
+      copy.setAttribute('data-copy', article.url);
+      copy.setAttribute('aria-label', 'Copy article link');
+      copy.textContent = 'copy';
+      actions.appendChild(copy);
+
+      actions.appendChild(shareLink(
+        'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(article.url),
+        'LinkedIn'
+      ));
+      actions.appendChild(shareLink(
+        'https://twitter.com/intent/tweet?text=' + encodeURIComponent('Read: ' + article.title) +
+          '&url=' + encodeURIComponent(article.url),
+        'X'
+      ));
+      return actions;
+    }
+
+    function renderCard(article) {
+      var card = document.createElement('article');
+      card.className = 'journal-card';
+
+      var heading = document.createElement('h3');
+      var link = document.createElement('a');
+      link.className = 'journal-title';
+      link.href = '#article-' + article.slug;
+      link.textContent = article.title;
+      heading.appendChild(link);
+      card.appendChild(heading);
+
+      var meta = document.createElement('p');
+      meta.className = 'journal-meta';
+      meta.textContent = [formatDate(article.date), article.category].filter(Boolean).join(' · ');
+      card.appendChild(meta);
+
+      if (article.tags.length) {
+        var tags = document.createElement('p');
+        tags.className = 'journal-tags';
+        article.tags.forEach(function (tag) {
+          var chip = document.createElement('span');
+          chip.className = 'journal-tag';
+          chip.textContent = tag;
+          tags.appendChild(chip);
+        });
+        card.appendChild(tags);
+      }
+
+      if (article.summary) {
+        var summary = document.createElement('p');
+        summary.className = 'journal-summary';
+        summary.textContent = article.summary;
+        card.appendChild(summary);
+      }
+
+      card.appendChild(buildActions(article));
+      return card;
+    }
+
+    function renderJournal(items) {
+      listEl.innerHTML = '';
+      if (!items.length) {
+        var empty = document.createElement('p');
+        empty.className = 'journal-status';
+        empty.textContent = 'No published posts yet — check back soon.';
+        listEl.appendChild(empty);
+        return;
+      }
+      items.forEach(function (article) {
+        listEl.appendChild(renderCard(article));
+      });
+    }
+
+    function renderViews(items) {
+      viewsEl.innerHTML = '';
+      items.forEach(function (article) {
+        var view = document.createElement('article');
+        view.className = 'article-view';
+        view.id = 'article-' + article.slug;
+        view.hidden = true;
+
+        var back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'article-back';
+        back.innerHTML = '<span aria-hidden="true">←</span> All posts';
+        back.addEventListener('click', closeArticle);
+        view.appendChild(back);
+
+        var meta = document.createElement('p');
+        meta.className = 'journal-meta';
+        meta.textContent = [formatDate(article.date), article.category].filter(Boolean).join(' · ');
+        view.appendChild(meta);
+
+        var body = document.createElement('div');
+        body.className = 'article-body';
+        if (window.marked && typeof window.marked.parse === 'function') {
+          body.innerHTML = window.marked.parse(article.body);
+        } else {
+          body.innerHTML = md2html(article.body);
+        }
+        view.appendChild(body);
+
+        view.appendChild(buildActions(article));
+        viewsEl.appendChild(view);
+      });
+    }
+
+    function syncFromHash(scroll) {
+      var hash = location.hash.replace(/^#/, '');
+      var target = hash && /^article-/.test(hash) ? document.getElementById(hash) : null;
+      var views = viewsEl.children;
+      for (var i = 0; i < views.length; i++) {
+        views[i].hidden = views[i] !== target;
+      }
+      if (!target) {
+        document.title = SITE_TITLE;
+        return;
+      }
+      var article = articles.filter(function (item) { return 'article-' + item.slug === hash; })[0];
+      if (article) document.title = article.title + ' | DevbitX Journal';
+      if (scroll) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    function closeArticle() {
+      if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      syncFromHash(false);
+      var head = document.querySelector('.section-head');
+      if (head) {
+        head.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    function showError() {
+      listEl.innerHTML = '';
+      var message = document.createElement('p');
+      message.className = 'journal-status';
+      message.innerHTML = 'The journal could not be loaded right now. ' +
+        'Read the posts directly on <a href="https://github.com/devbitx/devbitx.github.io/tree/main/articles">GitHub</a>.';
+      listEl.appendChild(message);
+    }
+
+    document.addEventListener('click', function (event) {
+      var node = event.target;
+      while (node && node !== document) {
+        if (node.getAttribute && node.hasAttribute('data-copy')) {
+          copyText(node.getAttribute('data-copy'));
+          return;
+        }
+        node = node.parentNode;
+      }
     });
+
+    window.addEventListener('hashchange', function () { syncFromHash(true); });
+
+    listFromGitHub().catch(listFromJsDelivr).then(function (paths) {
+      if (!paths.length) return [];
+      return Promise.all(paths.map(function (path) {
+        return fetchText(path).then(function (raw) {
+          return toArticle(path, raw);
+        }).catch(function () { return null; });
+      }));
+    }).then(function (items) {
+      articles = items.filter(function (item) { return item && !item.draft; }).sort(function (a, b) {
+        var diff = new Date(b.date).getTime() - new Date(a.date).getTime();
+        return isNaN(diff) || diff === 0 ? a.slug.localeCompare(b.slug) : diff;
+      });
+      renderJournal(articles);
+      renderViews(articles);
+      syncFromHash(true);
+    }).catch(showError);
   })();
   </script>
   <script src="js/preloader.js"></script>
