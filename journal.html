@@ -146,7 +146,8 @@
           <p class="kicker">03 — DevbitX Journal</p>
           <h2 class="section-title" id="journal-title">DevbitX Journal</h2>
           <p class="section-lead">
-            Short thoughts and microblogs, plus longer articles and write-ups. Pick one to read, or copy its link.
+            Short thoughts and microblogs, plus longer articles and write-ups. Tap a card (or its
+            <strong>Read post</strong> button) to open the full post, or copy its link to share.
           </p>
         </header>
 
@@ -506,6 +507,7 @@
     function renderCard(article) {
       var card = document.createElement('article');
       card.className = 'journal-card';
+      card.setAttribute('data-slug', article.slug);
 
       var heading = document.createElement('h3');
       var link = document.createElement('a');
@@ -539,7 +541,13 @@
         card.appendChild(summary);
       }
 
-      card.appendChild(buildActions(article));
+      var actions = buildActions(article);
+      var read = document.createElement('a');
+      read.className = 'read-btn';
+      read.href = '#article-' + article.slug;
+      read.innerHTML = 'Read post <span aria-hidden="true">→</span>';
+      actions.insertBefore(read, actions.firstChild);
+      card.appendChild(actions);
       return card;
     }
 
@@ -638,6 +646,16 @@
         }
         node = node.parentNode;
       }
+    });
+
+    /* Whole card is clickable; links and buttons keep their own behaviour. */
+    listEl.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      if (target.closest('a, button')) return;
+      var card = target.closest('[data-slug]');
+      if (!card) return;
+      location.hash = 'article-' + card.getAttribute('data-slug');
     });
 
     window.addEventListener('hashchange', function () { syncFromHash(true); });
