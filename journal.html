@@ -573,12 +573,25 @@
         view.id = 'article-' + article.slug;
         view.hidden = true;
 
+        var bar = document.createElement('div');
+        bar.className = 'article-bar';
+
         var back = document.createElement('button');
         back.type = 'button';
         back.className = 'article-back';
         back.innerHTML = '<span aria-hidden="true">←</span> All posts';
         back.addEventListener('click', closeArticle);
-        view.appendChild(back);
+        bar.appendChild(back);
+
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'article-close';
+        close.setAttribute('aria-label', 'Close this post and return to the journal');
+        close.innerHTML = 'Close <span aria-hidden="true">✕</span>';
+        close.addEventListener('click', closeArticle);
+        bar.appendChild(close);
+
+        view.appendChild(bar);
 
         var meta = document.createElement('p');
         meta.className = 'journal-meta';
@@ -595,6 +608,17 @@
         view.appendChild(body);
 
         view.appendChild(buildActions(article));
+
+        var foot = document.createElement('div');
+        foot.className = 'article-foot';
+        var backBottom = document.createElement('button');
+        backBottom.type = 'button';
+        backBottom.className = 'article-back';
+        backBottom.innerHTML = '<span aria-hidden="true">←</span> Back to all posts';
+        backBottom.addEventListener('click', closeArticle);
+        foot.appendChild(backBottom);
+        view.appendChild(foot);
+
         viewsEl.appendChild(view);
       });
     }
@@ -618,6 +642,8 @@
     }
 
     function closeArticle() {
+      var hash = location.hash.replace(/^#/, '');
+      var article = articles.filter(function (item) { return 'article-' + item.slug === hash; })[0];
       if (location.hash) {
         history.replaceState(null, '', location.pathname + location.search);
       }
@@ -625,6 +651,16 @@
       var head = document.querySelector('.section-head');
       if (head) {
         head.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+      if (article) {
+        var cards = listEl.children;
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute('data-slug') === article.slug) {
+            var link = cards[i].querySelector('.journal-title');
+            if (link) link.focus({ preventScroll: true });
+            break;
+          }
+        }
       }
     }
 
@@ -659,6 +695,12 @@
     });
 
     window.addEventListener('hashchange', function () { syncFromHash(true); });
+
+    document.addEventListener('keydown', function (event) {
+      if ((event.key === 'Escape' || event.key === 'Esc') && /^#article-/.test(location.hash)) {
+        closeArticle();
+      }
+    });
 
     listFromGitHub().catch(listFromJsDelivr).then(function (paths) {
       if (!paths.length) return [];
