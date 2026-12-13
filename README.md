@@ -29,7 +29,9 @@ Company is shown as **Textrades Associates && Texmax Ventures** (same owners).
 ├── journal.html            # DevbitX Journal listing (microblogs + articles)
 ├── links.html              # Linktree-style social links page
 ├── admin/
-│   ├── index.html          # Decap CMS entry
+│   ├── index.html          # Decap CMS entry (also an installable web app)
+│   ├── manifest.json       # Web app manifest (standalone install)
+│   ├── icons/              # Home-screen icons (192, 512)
 │   └── config.yml          # Decap config (GitHub backend, editorial workflow)
 ├── articles/               # Journal posts (markdown + front matter); listed automatically
 ├── css/
@@ -79,6 +81,7 @@ Then open `http://localhost:8000`.
     name: turbo-github
     turbo_site_id: <the site id>
   ```
+- **Admin as an app**: open `https://devbitx.github.io/admin/` in Chrome on Android and choose **⋮ → Add to Home screen / Install app**. The manifest (`admin/manifest.json`) makes it launch standalone with the DevbitX icon, like a native app. No service worker or build step is involved; it is still the same Decap CMS.
 
 ## SEO
 
