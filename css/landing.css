@@ -359,6 +359,24 @@ section[id] { scroll-margin-top: 6.5rem; }
   margin-top: .7rem;
   align-items: center;
 }
+.share-btn {
+  padding: .2rem .6rem;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.share-btn:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
 .journal-status {
   padding: .9rem 1.1rem;
   font-size: .85rem;

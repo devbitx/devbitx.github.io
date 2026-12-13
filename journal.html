@@ -147,7 +147,8 @@
           <h2 class="section-title" id="journal-title">DevbitX Journal</h2>
           <p class="section-lead">
             Short thoughts and microblogs, plus longer articles and write-ups. Tap a card (or its
-            <strong>Read post</strong> button) to open the full post, or copy its link to share.
+            <strong>Read post</strong> button) to open the full post, or press <strong>Share</strong>
+            to send it to someone.
           </p>
         </header>
 
@@ -405,12 +406,32 @@
     }
 
     function copyText(text) {
-      var done = function (ok) { toast(ok ? 'Copied: ' + text : 'Copy failed — open the post and copy the URL'); };
+      var done = function (ok) { toast(ok ? 'Link copied: ' + text : 'Copy failed — open the post and copy the URL'); };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
       } else {
         done(legacyCopy(text));
       }
+    }
+
+    function shareArticle(article) {
+      var url = article.shareUrl;
+      if (navigator.share) {
+        try {
+          navigator.share({
+            title: article.title,
+            text: article.title,
+            url: url
+          }).catch(function (error) {
+            if (error && error.name === 'AbortError') return;
+            copyText(url);
+          });
+          return;
+        } catch (error) {
+          /* fall through to copy */
+        }
+      }
+      copyText(url);
     }
 
     /* ---------------- data loading ---------------- */
@@ -458,6 +479,7 @@
         path: path,
         slug: slug,
         url: CFG.site + path,
+        shareUrl: CFG.site + 'journal.html#article-' + encodeURIComponent(slug),
         title: data.title || slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '),
         date: data.date || '',
         category: data.category || 'Journal',
@@ -484,21 +506,21 @@
       var actions = document.createElement('div');
       actions.className = 'journal-actions';
 
-      var copy = document.createElement('button');
-      copy.type = 'button';
-      copy.className = 'copy-btn';
-      copy.setAttribute('data-copy', article.url);
-      copy.setAttribute('aria-label', 'Copy article link');
-      copy.textContent = 'copy';
-      actions.appendChild(copy);
+      var share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'share-btn';
+      share.setAttribute('data-share', article.slug);
+      share.setAttribute('aria-label', 'Share this post');
+      share.innerHTML = 'Share <span aria-hidden="true">↗</span>';
+      actions.appendChild(share);
 
       actions.appendChild(shareLink(
-        'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(article.url),
+        'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(article.shareUrl),
         'LinkedIn'
       ));
       actions.appendChild(shareLink(
         'https://twitter.com/intent/tweet?text=' + encodeURIComponent('Read: ' + article.title) +
-          '&url=' + encodeURIComponent(article.url),
+          '&url=' + encodeURIComponent(article.shareUrl),
         'X'
       ));
       return actions;
@@ -676,8 +698,10 @@
     document.addEventListener('click', function (event) {
       var node = event.target;
       while (node && node !== document) {
-        if (node.getAttribute && node.hasAttribute('data-copy')) {
-          copyText(node.getAttribute('data-copy'));
+        if (node.getAttribute && node.hasAttribute('data-share')) {
+          var slug = node.getAttribute('data-share');
+          var article = articles.filter(function (item) { return item.slug === slug; })[0];
+          if (article) shareArticle(article);
           return;
         }
         node = node.parentNode;
