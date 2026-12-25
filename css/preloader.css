@@ -35,8 +35,8 @@ body.loading { overflow: hidden !important; }
 }
 
 .preloader-quote {
-  margin: .3rem 0 0; font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
-  font-size: .95rem; font-weight: 600; color: var(--accent); letter-spacing: .01em;
+  margin: .3rem 0 0; font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  font-size: .95rem; font-weight: 500; color: var(--accent); letter-spacing: .01em;
 }
 .preloader-track {
   width: 180px; height: 3px; border-radius: 3px; overflow: hidden;
