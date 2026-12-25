@@ -13,6 +13,8 @@ Just a Observation...
 
 Every *One Piece* fan knows Luffy. Gear 5, the three-billion-berry bounty, the straw hat, the boy who shouts his dream from a rowboat and refuses to give up. He gets the spotlight, the growth, the title. Rarely people asks who made him.
 
+![Image of Shank giving straw hat to young Luffy ](/assets/images/1000035838.jpg "The believe")
+
 ## A hat, not a shortcut
 
 Go back to chapter one. Seven-year-old Luffy begs to sail with the Red Hair Pirates. Shanks says no. Luffy cuts his own face to look tough to the world around him, eats the Gomu Gomu no Mi, and watches a bandit named Higuma pour sake over Shanks without a flicker of response. To Luffy, it looks like weakness and get angry on shank. To Shanks, it's simply not a fight worth having.
@@ -36,6 +38,8 @@ There's a line worth drawing here, because not everyone who backs you is a Shank
 Shanks paid a permanent price and made sure the boy never carried it as a debt. Real belief keeps no score. It looks like a people putting their name on a junior's idea or work, a teacher staying after class, a friend who says *you can do this* when nobody else will. Most of them never lose an arm. Every one of them pays.
 
 We remember the people who praised us. We build on the people who bet on us.
+
+![Image of shank lost his arm](/assets/images/1000042912.jpg "The sacrifice ")
 
 ## One day, you're someone's Shanks
 
