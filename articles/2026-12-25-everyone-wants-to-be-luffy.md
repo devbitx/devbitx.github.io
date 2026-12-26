@@ -40,28 +40,8 @@ We remember the people who praised us. We build on the people who bet on us.
 
 ![Image of shank lost his arm](/assets/images/1000042912.jpg "The sacrifice ")
 
-## One day, you're someone's Shanks
+## One day, you will be someone's Shanks
 
-Every Luffy deserves a Shanks, and most of us will play both parts — sometimes in the same week. A mentor isn't a side character in their own life, either: Shanks has his own dream, his own race, and his own ending to claim.
+Every Luffy deserves a Shanks, and most of us might play both parts. A mentor isn't a side character in their own life, either: Shanks has his own dream, and he's still racing to claim the One Piece.
 
-So look for the person who saw your fire before the world did. Then look for the person waiting for someone to see theirs.
-
-> Everyone wants to be Luffy.
-> Rarey asks who made him.
-> Shanks didn't give him a crew.
-> He didn't give him a map.
-> He gave him a hat. And a promise.
-> He lost an arm. And he laughed.
-> Luffy learned to throw a punch.
-> Shanks taught him to wait.
-> To laugh at the insult.
-> To save his fire for something worth burning for.
-> One Piece was never the treasure.
-> It was the belief.
-> The belief that someone saw you, before the world did.
-> That is the one true power.
-> The power to light a fire in someone else, and burn for it.
-> So chase your Luffy.
-> But don't forget.
-> One day, you're someone's Shanks.
-> Light the fire. Then burn for it.
+Look for the person who saw your fire before the world did. Then look for the person waiting for someone to see theirs.
