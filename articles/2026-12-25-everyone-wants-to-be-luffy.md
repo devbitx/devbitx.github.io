@@ -15,7 +15,7 @@ Every One Piece fan knows Luffy. Gear 5, the three-billion-berry bounty, the str
 
 ![Image of Shank giving straw hat to young Luffy ](/assets/images/1000035838.jpg "The believe")
 
-A hat, not a shortcut
+**A hat, not a shortcut**
 
 Go back to chapter one. Seven-year-old Luffy begs to sail with the Red Hair Pirates. Shanks says no. Luffy cuts his own face to look tough to the world around him, eats the Gomu Gomu no Mi, and watches a bandit named Higuma pour sake over Shanks without a flicker of response. Luffy sees it as weakness and gets angry at Shanks. To Shanks, it isn't a fight worth having.
 
@@ -25,15 +25,18 @@ Notice what Shanks didn't give him: no place on the crew, no map, no route, no a
 
 You don't hand someone their dream. You hand them something to live up to, and then you wait.
 
-The discipline of staying away
+**The discipline of staying away**
 
 Years later, Shanks chooses absence over rescue twice. At Marineford, one sentence stops the fighting, and Buggy carries the hat back to an unconscious Luffy. No visit — a reunion would break the promise. At Wano, he reads Luffy's new bounty, smiles, and stays away. It's time to claim the One Piece himself.
 
 Both times, the same hard choice. The hardest part of believing in someone isn't saving them; it's getting out of the way so what you gave them still means something.
 
-Belief isn't a transaction
+**Belief isn't a transaction**
 
 I need to write this part down, because not everyone who backs you is a Shanks. Some people invest in you because you're useful to them, and step back when the politics shift or the calculation changes. That isn't belief. It's a transaction.
+
+Shanks paid a permanent price and made sure the boy never carried it as a debt. Real belief keeps no score. It looks like someone putting their name on a junior's idea or work, a teacher staying after class, a friend who says you can do this when nobody else will. Most of them never lose an arm. Every one of them pays.
+We remember the people who praised us. We build on the people who bet on us.
 
 ![Image of shank lost his arm](/assets/images/1000042912.jpg "The sacrifice ")
 
