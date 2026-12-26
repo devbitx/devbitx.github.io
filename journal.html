@@ -94,8 +94,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/preloader.css">
+  <!-- Pinned UMD build: unpinned "marked/marked.min.js" is 404 on unpkg -->
+  <script src="https://unpkg.com/marked@15.0.12/marked.min.js"></script>
 </head>
-  <script src="https://unpkg.com/marked/marked.min.js"></script>
 <body class="loading">
   <!-- Loading screen -->
   <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading page">
@@ -205,15 +206,42 @@
 
     function safeUrl(url) {
       var u = String(url || '').trim().replace(/["'<>]/g, '');
-      return /^(https?:\/\/|mailto:|\/|\.{0,2}\/|#)/i.test(u) ? u : '#';
+      if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return /^(https?:|mailto:)/i.test(u) ? u : '#';
+      return u || '#';
+    }
+
+    /* Resolve article image paths against the site root, including when
+       journal.html is opened from a local file or via a CDN/API article. */
+    function assetUrl(src) {
+      var u = safeUrl(src);
+      if (u === '#' || /^(https?:|\/\/|data:|mailto:)/i.test(u)) return u;
+      var path = u.replace(/^\.?\//, '').replace(/^\.\.\//, '');
+      return location.protocol === 'file:' ? CFG.site.replace(/\/$/, '') + '/' + path : u;
+    }
+
+    function normalizeArticleImages(html) {
+      return html.replace(/<img\b([^>]*)>/gi, function (tag, attrs) {
+        var src = attrs.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+        if (!src) return tag;
+        var original = src[1] || src[2] || src[3];
+        var resolved = assetUrl(original);
+        if (resolved !== original) {
+          tag = tag.replace(/\bsrc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, 'src="' + escapeHtml(resolved) + '"');
+        }
+        if (!/\bloading\s*=/i.test(tag)) tag = tag.replace(/^<img\b/i, '<img loading="lazy"');
+        return tag;
+      });
     }
 
     /* Minimal inline markdown, used when the marked library is unavailable. */
     function inline(text) {
-      var s = escapeHtml(text);
-      s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-        return '<img src="' + safeUrl(src) + '" alt="' + alt + '" loading="lazy">';
+      /* Extract images before escaping so titles with quotes parse correctly. */
+      var images = [];
+      var s = String(text).replace(/!\[([^\]]*)\]\(\s*(\S+?)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g, function (_, alt, src) {
+        images.push('<img src="' + assetUrl(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy">');
+        return '\u0000IMG' + (images.length - 1) + '\u0000';
       });
+      s = escapeHtml(s);
       s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
         var ext = /^https?:\/\//i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
         return '<a href="' + safeUrl(href) + '"' + ext + '>' + label + '</a>';
@@ -222,7 +250,7 @@
       s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       s = s.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
       s = s.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
-      return s;
+      return s.replace(/\u0000IMG(\d+)\u0000/g, function (_, i) { return images[Number(i)]; });
     }
 
     /* Minimal block-level markdown renderer (headings, lists, quotes, code, rules). */
@@ -621,9 +649,9 @@
         var body = document.createElement('div');
         body.className = 'article-body';
         if (window.marked && typeof window.marked.parse === 'function') {
-          body.innerHTML = window.marked.parse(article.body);
+          body.innerHTML = normalizeArticleImages(window.marked.parse(article.body));
         } else {
-          body.innerHTML = md2html(article.body);
+          body.innerHTML = normalizeArticleImages(md2html(article.body));
         }
         view.appendChild(body);
 
